@@ -1,0 +1,18 @@
+# Dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Private keys & secrets (never commit!)
+.gnupg/
+*.key
+*.pem
+*.sec
+*-revoke.asc
+.env
+.env.*

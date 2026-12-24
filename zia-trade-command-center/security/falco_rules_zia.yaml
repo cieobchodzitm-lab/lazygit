@@ -1,0 +1,56 @@
+# ==============================================================================
+# ZIA-TRADE Impact Corp · Reguły runtime Falco (Blue Team)
+# Ochrona przed Reverse Shell, ARTEX / RAT, eksfiltracją i ucieczką z kontenera
+# ==============================================================================
+
+- macro: zia_container
+  condition: container and container.name contains "zia-trade"
+
+- rule: ZIA Reverse Shell Indicator
+  desc: Wykrycie wzorca reverse shell lub podejrzanej powłoki sieciowej w kontenerze ZIA-TRADE
+  condition: >
+    zia_container and spawned_process and (
+      (proc.name in (bash, sh, zsh, ash) and proc.cmdline contains "-i" and
+        (proc.cmdline contains "/dev/tcp" or proc.cmdline contains "/dev/udp")) or
+      proc.name in (nc, ncat, netcat, socat) or
+      (proc.name in (python, python3, perl, ruby, php) and proc.cmdline contains "pty.spawn")
+    )
+  output: >
+    [CRITICAL][REVERSE_SHELL] Podejrzany proces w kontenerze
+    (user=%user.name pid=%proc.pid parent=%proc.pname cmd=%proc.cmdline container=%container.name)
+  priority: CRITICAL
+  tags: [container, reverse_shell, mitre_t1059, zia_trade]
+
+- rule: ZIA ARTEX Drop And Execute In Ephemeral Dir
+  desc: Wykrycie zapisu i uruchomienia pliku wykonywalnego w /tmp lub /dev/shm
+  condition: >
+    zia_container and spawned_process and
+    (proc.exepath startswith /tmp/ or proc.exepath startswith /dev/shm/ or proc.exepath startswith /var/tmp/)
+  output: >
+    [CRITICAL][ARTEX_DROP] Uruchomienie binarki z katalogu tymczasowego
+    (exe=%proc.exepath user=%user.name parent=%proc.pname cmd=%proc.cmdline)
+  priority: CRITICAL
+  tags: [container, artex, mitre_t1105, zia_trade]
+
+- rule: ZIA Sensitive Key Or Credential Access
+  desc: Nieautoryzowany odczyt katalogów .gnupg, .ssh lub kluczy prywatnych
+  condition: >
+    zia_container and open_read and
+    (fd.name contains "/.gnupg/" or fd.name contains "/.ssh/" or fd.name endswith ".key") and
+    not proc.name in (gpg, gpg-agent)
+  output: >
+    [HIGH][EXFIL_GUARD] Próba dostępu do wrażliwych kluczy przez nieautoryzowany proces
+    (file=%fd.name proc=%proc.name cmd=%proc.cmdline user=%user.name)
+  priority: ERROR
+  tags: [gpg, exfiltration, mitre_t1041, zia_trade]
+
+- rule: ZIA Unexpected Outbound Connection
+  desc: Wykrycie nieautoryzowanego połączenia wychodzącego z izolowanego kontenera
+  condition: >
+    zia_container and outbound and not fd.sip in (127.0.0.1, ::1) and
+    not fd.snet in (172.28.0.0/24)
+  output: >
+    [HIGH][EGRESS_BLOCK] Próba połączenia wychodzącego poza sieć izolowaną
+    (dest=%fd.rip:%fd.rport proc=%proc.name cmd=%proc.cmdline)
+  priority: WARNING
+  tags: [network, egress, c2_defense, zia_trade]

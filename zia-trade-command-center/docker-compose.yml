@@ -1,0 +1,82 @@
+# ==============================================================================
+# ZIA-TRADE Impact Corp · Izolowany stos kontenerowy
+# - read_only: true + tmpfs noexec,nosuid,nodev
+# - cap_drop: [ALL] + no-new-privileges + profil seccomp
+# - zia_isolated (internal: true) izoluje ruch do lokalnego AI (Ollama air-gapped)
+# - port 127.0.0.1:8080 wystawiony wyłącznie na loopback hosta
+# ==============================================================================
+
+services:
+  zia-command-center:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zia-trade-command-center
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      - seccomp:./security/seccomp-zia.json
+    pids_limit: 128
+    mem_limit: 1g
+    cpus: "1.5"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+      - /var/log:rw,noexec,nosuid,nodev,size=32m
+      - /run:rw,noexec,nosuid,nodev,size=16m
+      - /home/zia/.gnupg:rw,noexec,nosuid,nodev,size=8m,uid=10001,gid=10001,mode=0700
+    environment:
+      - ZIA_STRICT_VERIFY=0
+      - AUDITOR_HOST=127.0.0.1
+      - AUDITOR_PORT=8787
+      - DASHBOARD_HOST=0.0.0.0
+      - DASHBOARD_PORT=8080
+      # Opcjonalnie dla lokalnego modelu AI w sieci izolowanej:
+      # - LLM_BASE_URL=http://zia-ollama:11434
+    # Po wygenerowaniu klucza ./security/generate-gpg-key.sh odkomentuj poniższą linię
+    # (nie odkomentowuj przed utworzeniem pliku, aby Docker nie stworzył pustego katalogu):
+    # volumes:
+    #   - ./security/zia-trade-pubkey.asc:/opt/zia-trade/security/zia-trade-pubkey.asc:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - zia_ui_local
+      - zia_isolated
+    restart: unless-stopped
+
+  # Opcjonalny lokalny model AI (uruchom z: docker compose --profile ai up -d)
+  zia-ollama:
+    image: ollama/ollama:latest
+    container_name: zia-trade-ai-core
+    profiles: ["ai"]
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - zia_isolated
+    volumes:
+      - zia_ollama_models:/root/.ollama:ro
+
+networks:
+  # Sieć lokalna wyłącznie do publikacji dashboardu na 127.0.0.1:8080
+  # (egress blokuj na hoście regułą security/egress-firewall.nft)
+  zia_ui_local:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.29.0.0/24
+
+  # Sieć wewnętrzna bez dostępu do internetu (obrona przed reverse shell / eksfiltracją)
+  zia_isolated:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  zia_ollama_models:
