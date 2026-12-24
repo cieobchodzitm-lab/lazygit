@@ -19,25 +19,25 @@ LABEL org.opencontainers.image.title="ZIA-TRADE Impact Corp · RedHut Command Ce
       org.opencontainers.image.vendor="ZIA-TRADE Impact Corp" \
       security.hardening="non-root,read-only,cap-drop-all,seccomp"
 
-# Instalacja wyłącznie niezbędnych pakietów (GnuPG + narzędzia audytu sieci)
+# Instalacja wyłącznie niezbędnych pakietów (bez zbędnych serwerów / narzędzi sieciowych typu nc/curl)
 RUN apt-get update && apt-get install -y --no-install-recommends \
       gnupg \
       ca-certificates \
       iproute2 \
-      nginx-light \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 zia \
     && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin zia
 
 WORKDIR /opt/zia-trade
 
+# Kopiujemy wszystkie pliki objęte manifestem SHA256SUMS.txt
 COPY backend/ ./backend/
 COPY security/ ./security/
-COPY entrypoint.sh ./entrypoint.sh
+COPY Dockerfile docker-compose.yml entrypoint.sh ./
 COPY --from=frontend-builder /build/dist ./dist
 
 RUN chmod 750 /opt/zia-trade/entrypoint.sh \
-    && chmod 750 /opt/zia-trade/security/*.sh \
+    && chmod 750 /opt/zia-trade/security/*.sh /opt/zia-trade/security/internal-auditor.py \
     && chown -R zia:zia /opt/zia-trade
 
 # Uruchomienie bez uprawnień root
@@ -45,6 +45,10 @@ USER 10001:10001
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
+    ZIA_ROOT=/opt/zia-trade \
+    DIST_DIR=/opt/zia-trade/dist \
+    DASHBOARD_HOST=0.0.0.0 \
+    DASHBOARD_PORT=8080 \
     AUDITOR_HOST=127.0.0.1 \
     AUDITOR_PORT=8787 \
     ZIA_STRICT_VERIFY=0 \
