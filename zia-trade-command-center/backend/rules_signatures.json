@@ -1,0 +1,110 @@
+{
+  "version": "2026.12.1",
+  "profile": "ZIA-TRADE RedHut Hardened Core",
+  "description": "Sygnatury detekcyjne (wyłącznie obronne / Blue Team) do wykrywania wskaźników reverse shell, ARTEX (Automated Remote Threats & Exfiltration), persystencji i nieautoryzowanego wykonywania kodu w kontenerze.",
+  "reverse_shell_indicators": [
+    {
+      "id": "RS-001",
+      "name": "Bash /dev/tcp interactive redirect",
+      "severity": "CRITICAL",
+      "pattern": "(?:bash|sh|zsh)\\s+-i.*(?:/dev/tcp/|/dev/udp/|>&)",
+      "mitre": "T1059.004",
+      "owasp": "A03:2021 Injection",
+      "remediation": "Usuń nieużywane powłoki interaktywne z obrazu produkcyjnego (distroless/minimal), zablokuj egress w nftables/NetworkPolicy i włącz regułę Falco 'Terminal shell in container'."
+    },
+    {
+      "id": "RS-002",
+      "name": "Netcat / Ncat / Socat shell piping",
+      "severity": "CRITICAL",
+      "pattern": "\\b(?:nc|ncat|netcat)\\b.*(?:-e|-c)\\s*(?:/bin/(?:ba)?sh|sh|cmd)|\\bsocat\\b.*(?:exec:|system:)",
+      "mitre": "T1059.004",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "remediation": "Nie instaluj nc/socat w kontenerach produkcyjnych. Audytuj warstwy obrazu za pomocą Trivy i wymuś read_only: true."
+    },
+    {
+      "id": "RS-003",
+      "name": "FIFO named-pipe relay",
+      "severity": "HIGH",
+      "pattern": "mkfifo\\s+(?:/tmp|/dev/shm|/var/tmp)/[A-Za-z0-9._-]+.*(?:/bin/(?:ba)?sh|nc|telnet)",
+      "mitre": "T1059.004",
+      "owasp": "A03:2021 Injection",
+      "remediation": "Zamontuj /tmp i /dev/shm z flagami noexec,nosuid,nodev oraz ogranicz uprawnienia zapisu użytkownika procesowego."
+    },
+    {
+      "id": "RS-004",
+      "name": "Scripting runtime socket-to-shell",
+      "severity": "HIGH",
+      "pattern": "(?:python3?|perl|ruby|php|node)\\s+-(?:c|e|r)\\s+.*(?:socket|pty\\.spawn|fsockopen|child_process)",
+      "mitre": "T1059",
+      "owasp": "A03:2021 Injection",
+      "remediation": "Ogranicz wywołania execve profilem seccomp, włącz monitorowanie procesów potomnych (auditd/Falco) i blokuj nieznany ruch wychodzący."
+    },
+    {
+      "id": "RS-005",
+      "name": "OpenSSL / TLS wrapped shell tunnel",
+      "severity": "HIGH",
+      "pattern": "openssl\\s+s_client\\s+.*-connect\\s+.*\\|\\s*(?:/bin/(?:ba)?sh|sh)",
+      "mitre": "T1573.002",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "remediation": "Wdróż inspekcję egress (allowlist FQDN/TLS) w sieci kontenerowej i koreluj procesy openssl uruchamiane z potokiem do powłoki."
+    }
+  ],
+  "artex_exfil_indicators": [
+    {
+      "id": "AX-001",
+      "name": "Drop & execute from ephemeral path",
+      "severity": "CRITICAL",
+      "pattern": "(?:curl|wget)\\s+[^\\n]*(?:-O|-o|>)\\s*(?:/tmp|/dev/shm|/var/tmp)/|chmod\\s+\\+x\\s+(?:/tmp|/dev/shm)",
+      "mitre": "T1105",
+      "owasp": "A08:2021 Software and Data Integrity Failures",
+      "remediation": "Wymuś noexec na /tmp i /dev/shm, zablokuj curl/wget w środowisku runtime oraz weryfikuj podpisy GPG/Cosign wszystkich artefaktów."
+    },
+    {
+      "id": "AX-002",
+      "name": "Encoded payload execution (Base64 / hex)",
+      "severity": "HIGH",
+      "pattern": "(?:base64\\s+-d|--decode).*\\|\\s*(?:/bin/(?:ba)?sh|sh|python3?|perl)",
+      "mitre": "T1027",
+      "owasp": "A03:2021 Injection",
+      "remediation": "Rejestruj pełne linie poleceń (auditd EXECVE) i alertuj na potoki dekodowania prowadzące bezpośrednio do interpretera."
+    },
+    {
+      "id": "AX-003",
+      "name": "Suspicious archival & exfiltration pipeline",
+      "severity": "HIGH",
+      "pattern": "(?:tar\\s+-?c.*|zip\\s+.*)\\|\\s*(?:curl|wget|nc|ssh|scp)|curl\\s+.*(?:-F|--data-binary|-T)\\s+@?(?:/etc/|/root/|\\.gnupg|\\.ssh)",
+      "mitre": "T1041",
+      "owasp": "A01:2021 Broken Access Control",
+      "remediation": "Odseparuj sieć kontenera (internal: true), chroń klucze GPG/SSH uprawnieniami 0600/0700 poza obrazem i stosuj DLP na proxy wyjściowym."
+    },
+    {
+      "id": "AX-004",
+      "name": "Container escape / sensitive mount probe",
+      "severity": "CRITICAL",
+      "pattern": "(?:/var/run/docker\\.sock|nsenter\\s+-t\\s*1|mount\\s+-t\\s+cgroup|unshare\\s+-r)",
+      "mitre": "T1611",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "remediation": "Nigdy nie montuj docker.sock do kontenera roboczego. Uruchamiaj bez privileged, z cap_drop: [ALL] i security_opt: [no-new-privileges:true]."
+    },
+    {
+      "id": "AX-005",
+      "name": "Persistence modification (cron / shell profile / SSH)",
+      "severity": "MEDIUM",
+      "pattern": "(?:crontab\\s+-e|/etc/cron|authorized_keys|\\.bashrc|\\.profile|ld\\.so\\.preload)",
+      "mitre": "T1053",
+      "owasp": "A09:2021 Security Logging and Monitoring Failures",
+      "remediation": "Ustaw system plików kontenera jako tylko do odczytu (read_only: true) i monitoruj próby zapisu poprzez Falco oraz checksum SHA-256."
+    }
+  ],
+  "sensitive_env_name_patterns": [
+    "SECRET",
+    "PASSWORD",
+    "PASSWD",
+    "TOKEN",
+    "API_KEY",
+    "PRIVATE_KEY",
+    "ACCESS_KEY",
+    "CREDENTIAL",
+    "GPG_PASSPHRASE"
+  ]
+}

@@ -1,0 +1,68 @@
+# ==============================================================================
+# ZIA-TRADE Impact Corp · Izolowany stos kontenerowy
+# - sieć wewnętrzna internal: true (brak domyślnego egressu -> blokada reverse shell)
+# - read_only: true + tmpfs noexec,nosuid,nodev
+# - cap_drop: [ALL] + no-new-privileges + profil seccomp
+# - wbudowany audytor wewnętrzny i opcjonalny lokalny LLM (Ollama air-gapped)
+# ==============================================================================
+
+services:
+  zia-command-center:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zia-trade-command-center
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      - seccomp:./security/seccomp-zia.json
+    pids_limit: 128
+    mem_limit: 1g
+    cpus: "1.5"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+      - /var/log:rw,noexec,nosuid,nodev,size=32m
+      - /run:rw,noexec,nosuid,nodev,size=16m
+    environment:
+      - ZIA_STRICT_VERIFY=0
+      - AUDITOR_HOST=127.0.0.1
+      - AUDITOR_PORT=8787
+      # Opcjonalnie dla lokalnego modelu AI w sieci izolowanej:
+      # - LLM_BASE_URL=http://zia-ollama:11434
+    volumes:
+      # Tylko do odczytu — publiczny klucz GPG do weryfikacji podpisów
+      - ./security/zia-trade-pubkey.asc:/opt/zia-trade/security/zia-trade-pubkey.asc:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - zia_isolated
+    restart: unless-stopped
+
+  # Opcjonalny lokalny model AI (uruchom z: docker compose --profile ai up -d)
+  zia-ollama:
+    image: ollama/ollama:latest
+    container_name: zia-trade-ai-core
+    profiles: ["ai"]
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - zia_isolated
+    volumes:
+      - zia_ollama_models:/root/.ollama:ro
+
+networks:
+  zia_isolated:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  zia_ollama_models:
