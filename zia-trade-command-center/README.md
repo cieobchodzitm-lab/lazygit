@@ -2,7 +2,8 @@
 
 Izolowane, kontenerowe środowisko śledczo-edukacyjne (**Blue Team**) z interaktywnym dashboardem 3D, wewnętrznym audytorem kontenera, agentem AI (opcjonalnie Ollama) oraz workflow podpisu **GPG RSA-4096**.
 
-Dokumentacja rozszerzona: [GitHub Wiki](https://github.com/cieobchodzitm-lab/lazygit/wiki).
+Dokumentacja rozszerzona (źródło wiki w repozytorium): [wiki/Home.md](wiki/Home.md).
+Po utworzeniu pierwszej strony w GitHub Wiki te same pliki można wypchnąć do `lazygit.wiki.git`.
 
 > **Nota etyczna:** projekt służy wyłącznie do autoryzowanego audytu, edukacji obronnej Blue Team oraz wzmacniania własnej infrastruktury. Nie zawiera sekretów, kluczy prywatnych ani kodu ofensywnego.
 
@@ -91,7 +92,7 @@ gpg --output zia-trade-revoke.asc --gen-revoke analyst@zia-trade.internal
 ZIA_STRICT_VERIFY=1 ./security/verify-integrity.sh
 ```
 
-Do kontenera montuj wyłącznie **klucz publiczny** (`:ro`). Szczegóły: [Wiki · GPG i integralność](https://github.com/cieobchodzitm-lab/lazygit/wiki/GPG-i-integralno%C5%9B%C4%87).
+Do kontenera montuj wyłącznie **klucz publiczny** (`:ro`). Szczegóły: [wiki/GPG-i-integralność.md](wiki/GPG-i-integralność.md).
 
 ## Hardening kontenera
 
@@ -112,5 +113,5 @@ python3 security/internal-auditor.py --json
 
 | Dokument | Zawartość |
 | --- | --- |
-| [Wiki (Home)](https://github.com/cieobchodzitm-lab/lazygit/wiki) | Opis projektu, architektura, start, bezpieczeństwo |
+| [wiki/Home.md](wiki/Home.md) | Opis projektu, architektura, start, bezpieczeństwo |
 | [docs/KNOW_HOW_PL.md](docs/KNOW_HOW_PL.md) | Podręcznik obrony Reverse Shell / ARTEX i narzędzi |
