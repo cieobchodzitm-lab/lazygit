@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23e60012'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>A</text></svg>"/>
+<title>AKIRA PRESTIGE — Dashboard Zamówień | Silniki & Komponenty</title>
+<meta name="description" content="Prestige dashboard: silniki i komponenty premium. Ceny w BTC, ETH, SOL, $, €, £, ¥. Multi-language."/>
+<style>
+:root{
+  --carbon:#0b0d10; --steel:#15181d; --steel2:#1c2027; --line:#2a2f38;
+  --red:#e60012; --red2:#ff2a33; --tiffany:#0abab5; --tiffany2:#81d8d0; --gold:#c9a86a; --gold2:#e8c87a;
+  --text:#f2f0eb; --muted:#9aa3ad; --ok:#2ecc8a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--carbon);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+  background-image:
+    radial-gradient(900px 400px at 85% -5%, rgba(230,0,18,.14), transparent 60%),
+    radial-gradient(800px 380px at 5% 0%, rgba(10,186,181,.10), transparent 55%),
+    radial-gradient(700px 500px at 50% 110%, rgba(201,168,106,.08), transparent 60%);
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+   repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 6px),
+   repeating-linear-gradient(-45deg, rgba(0,0,0,.35) 0 2px, transparent 2px 6px),
+   linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+  background-size:auto,auto,42px 42px;}
+a{color:inherit;text-decoration:none} button{font:inherit;cursor:pointer} input,select,textarea{font:inherit}
+.wrap{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 22px 60px}
+.serif{font-family:Georgia,"Times New Roman",serif}
+/* TOPBAR */
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;background:rgba(11,13,16,.88);backdrop-filter:blur(14px);z-index:50}
+.logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+.logo-mark{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:900;letter-spacing:.08em;color:#fff;background:linear-gradient(135deg,var(--red),#7a000a 55%,#111);border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 1px rgba(230,0,18,.35),0 10px 28px rgba(230,0,18,.28);position:relative;overflow:hidden}
+.logo-mark::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35),transparent 65%)}
+.logo b{font-size:17px;letter-spacing:.14em}.logo b span{color:var(--red2)} .logo small{display:block;color:var(--gold);letter-spacing:.32em;font-size:9px;text-transform:uppercase;margin-top:2px}
+.pill{display:flex;align-items:center;gap:8px;background:var(--steel);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
+.pill label{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+select{background:#0e1116;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 9px;font-size:13px;outline:none}
+select:focus{border-color:var(--tiffany)}
+.cartbtn{position:relative;background:linear-gradient(135deg,var(--gold),#8a6d2f);color:#161006;border:0;border-radius:999px;padding:11px 18px;font-weight:800;letter-spacing:.04em;box-shadow:0 10px 26px rgba(201,168,106,.25)}
+.cartbtn:hover{filter:brightness(1.08)} .cartcount{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;border:2px solid var(--carbon);min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:900;padding:0 5px}
+/* HERO */
+.hero{margin:26px 0 18px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(115deg,#171a20 0%,#101216 48%,#1a0d0e 100%);position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,rgba(0,0,0,.4) 0 2px,transparent 2px 7px);opacity:.7}
+.hero-in{position:relative;padding:34px 34px 28px;display:grid;grid-template-columns:1.35fr .65fr;gap:26px}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr}}
+.kicker{color:var(--tiffany2);letter-spacing:.34em;font-size:11px;text-transform:uppercase;font-weight:800}
+.hero h1{font-size:clamp(34px,5vw,62px);line-height:.98;letter-spacing:-.02em;margin:12px 0 12px;font-weight:900}
+.hero h1 em{font-family:Georgia,serif;font-weight:400;color:var(--gold2)} .hero h1 .red{color:var(--red2)}
+.hero p{color:#c7ccd3;max-width:640px;line-height:1.65;font-size:15px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:12px 14px;min-width:132px}
+.stat b{font-size:20px;display:block}.stat span{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.hero-side{border:1px solid rgba(201,168,106,.35);background:linear-gradient(160deg,rgba(201,168,106,.14),rgba(10,186,181,.07));border-radius:20px;padding:20px}
+.hero-side h3{letter-spacing:.18em;font-size:12px;color:var(--gold2);text-transform:uppercase}
+.rate{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:13px}.rate:last-child{border:0}
+.rate b{font-variant-numeric:tabular-nums}
+/* CONTROLS */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.tabs{display:flex;background:var(--steel);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.tab{border:0;background:transparent;color:var(--muted);padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px}
+.tab.active{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(230,0,18,.35)}
+.search{flex:1;min-width:220px;background:var(--steel);border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:var(--text);outline:none}
+.search:focus{border-color:var(--tiffany)}
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:680px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--steel2),var(--steel));border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.22s}
+.card:hover{transform:translateY(-3px);border-color:rgba(10,186,181,.45);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.visual{height:150px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(300px 140px at 50% 20%,rgba(255,255,255,.12),transparent),linear-gradient(135deg,#23272f,#121419)}
+.visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 6px)}
+.visual .glyph{font-size:58px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6));position:relative}
+.badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:5px 9px;border-radius:999px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.badge.red{border-color:rgba(230,0,18,.6);color:#ffb3b8}.badge.tiff{border-color:rgba(10,186,181,.55);color:var(--tiffany2)}
+.stock{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(46,204,138,.15);color:#7dffc4;border:1px solid rgba(46,204,138,.35)}
+.stock.low{background:rgba(245,158,11,.14);color:#ffd27d;border-color:rgba(245,158,11,.4)}
+.body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:18px;line-height:1.25}.sku{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.specs{display:flex;gap:6px;flex-wrap:wrap}.spec{font-size:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:5px 8px;border-radius:999px;color:#d6dae0}
+.price{margin-top:auto}.price-main{font-size:24px;font-weight:900;letter-spacing:-.01em}.price-main span{color:var(--gold2)}
+.price-sub{font-size:12px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:8px;margin-top:12px}
+.qty{display:flex;align-items:center;background:#0e1116;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:34px;height:40px;background:transparent;border:0;color:#fff;font-size:18px}.qty input{width:38px;text-align:center;background:transparent;border:0;color:#fff;outline:none}
+.add{flex:1;border:0;border-radius:999px;padding:11px 14px;font-weight:900;letter-spacing:.03em;color:#fff;background:linear-gradient(135deg,var(--red),#8f000c);box-shadow:0 10px 24px rgba(230,0,18,.28)}
+.add:hover{filter:brightness(1.1)} .add.added{background:linear-gradient(135deg,var(--tiffany),#067a76);box-shadow:0 10px 24px rgba(10,186,181,.28)}
+/* SECTIONS */
+.section{margin-top:34px}.section h2{font-size:24px;letter-spacing:-.01em}.section h2 span{color:var(--red2)} .section p.sub{color:var(--muted);margin-top:6px;font-size:14px}
+/* DRAWER / MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:.2s}.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(480px,94vw);background:#12151a;border-left:1px solid var(--line);z-index:90;transform:translateX(105%);transition:.28s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer header{padding:18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer .items{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.cartitem{display:grid;grid-template-columns:52px 1fr auto;gap:12px;background:var(--steel);border:1px solid var(--line);border-radius:16px;padding:12px;align-items:center}
+.cartitem .thumb{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:#0e1116;font-size:24px}
+.cartitem b{font-size:13px;line-height:1.3;display:block}.cartitem small{color:var(--muted)}
+.remove{background:transparent;border:0;color:#ff8a91;font-size:18px}
+.drawer footer{padding:18px;border-top:1px solid var(--line);background:#0e1116}
+.totalrow{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}.totalrow.grand{font-size:19px;font-weight:900;border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.cta{width:100%;border:0;border-radius:999px;padding:14px;font-weight:900;background:linear-gradient(135deg,var(--gold),#8a6d2f);color:#161006;margin-top:12px}
+.cta.red{background:linear-gradient(135deg,var(--red),#8f000c);color:#fff}.ghost{width:100%;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:12px;font-weight:700;margin-top:8px}
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px}.modal.open{display:grid}
+.modal-card{width:min(680px,100%);max-height:92dvh;overflow:auto;background:#14171d;border:1px solid rgba(201,168,106,.4);border-radius:24px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.field input,.field select,.field textarea{background:#0e1116;border:1px solid var(--line);border-radius:12px;padding:12px;color:#fff;outline:none}.field input:focus,.field textarea:focus{border-color:var(--tiffany)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.formgrid{grid-template-columns:1fr}}
+.ordercard{background:var(--steel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#161a20;border:1px solid var(--tiffany);color:#fff;padding:13px 18px;border-radius:999px;z-index:120;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+footer.site{margin-top:44px;border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.x{background:transparent;border:1px solid var(--line);color:#fff;width:36px;height:36px;border-radius:999px;font-size:18px}
+[dir="rtl"] .logo{margin-right:0;margin-left:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="#"><div class="logo-mark">AP</div><div><b>AKIRA <span>PRESTIGE</span></b><small data-i18n="tagline">Motors • Atelier • Carbon</small></div></a>
+    <div class="pill"><label data-i18n="language">Język</label><select id="langSel" aria-label="Language">
+      <option value="pl">🇵🇱 Polski</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="ja">🇯🇵 日本語</option><option value="zh">🇨🇳 中文</option><option value="ar">🇸🇦 عربي</option>
+    </select></div>
+    <div class="pill"><label data-i18n="currency">Waluta</label><select id="curSel" aria-label="Currency">
+      <option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="JPY">¥ JPY</option><option value="BTC">₿ BTC</option><option value="ETH">Ξ ETH</option><option value="SOL">◎ SOL</option><option value="PLN">zł PLN</option>
+    </select></div>
+    <button class="cartbtn" id="openCart">🛒 <span data-i18n="cart">Koszyk</span><span class="cartcount" id="cartCount">0</span></button>
+  </div>
+
+  <section class="hero"><div class="hero-in">
+    <div>
+      <div class="kicker" data-i18n="kicker">Prestige Design • Steel Carbon Fiber</div>
+      <h1><span data-i18n="hero1">Silniki i komponenty</span><br/><em data-i18n="hero2">klasy</em> <span class="red">AKIRA.</span></h1>
+      <p data-i18n="heroText">Zamawiaj oryginalne silniki i komponenty premium z atelier. Płać w krypto lub walutach świata — ceny przeliczane na żywo w ETH, SOL, BTC, $, €, £ i ¥.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>18</b><span data-i18n="statProducts">produktów</span></div>
+        <div class="stat"><b>48h</b><span data-i18n="statShip">wysyłka globalna</span></div>
+        <div class="stat"><b>8</b><span data-i18n="statLang">języków</span></div>
+        <div class="stat"><b>7+</b><span data-i18n="statCur">walut / krypto</span></div>
+      </div>
+    </div>
+    <aside class="hero-side"><h3 data-i18n="ratesTitle">Kursy • Live rates</h3><div id="rates"></div><p style="font-size:11px;color:var(--muted);margin-top:10px" data-i18n="ratesNote">Kursy orientacyjne, odświeżane przy starcie. Finalna kwota potwierdzana w zamówieniu.</p></aside>
+  </div></section>
+
+  <div class="controls">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-cat="all" data-i18n="all">Wszystko</button>
+      <button class="tab" data-cat="engine" data-i18n="engines">Silniki</button>
+      <button class="tab" data-cat="component" data-i18n="components">Komponenty</button>
+    </div>
+    <input class="search" id="search" data-i18n-ph="searchPh" placeholder="Szukaj: V12, turbo, carbon…"/>
+    <select id="sortSel"><option value="featured" data-i18n="sortFeatured">Polecane</option><option value="low" data-i18n="sortLow">Cena: od najniższej</option><option value="high" data-i18n="sortHigh">Cena: od najwyższej</option><option value="power" data-i18n="sortPower">Moc / osiągi</option></select>
+  </div>
+
+  <main><div class="grid" id="grid"></div><div class="empty" id="noResults" style="display:none" data-i18n="noResults">Brak wyników dla tego wyszukiwania.</div></main>
+
+  <section class="section"><h2 data-i18n="ordersTitle">Moje zamówienia</h2><p class="sub" data-i18n="ordersSub">Historia zamówień zapisywana lokalnie w Twojej przeglądarce.</p><div id="orders" style="margin-top:14px"></div></section>
+
+  <footer class="site"><span>© 2026 AKIRA PRESTIGE MOTORS — Steel Carbon • Red Akira • Tiffany & Gold</span><span data-i18n="footerNote">Płatności: BTC • ETH • SOL • USD • EUR • GBP • JPY • PLN</span></footer>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <header><div><b style="font-size:18px" data-i18n="yourCart">Twój koszyk</b><div style="color:var(--muted);font-size:12px" data-i18n="cartSub">Komponenty i silniki premium</div></div><button class="x" id="closeCart">×</button></header>
+  <div class="items" id="cartItems"></div>
+  <footer>
+    <div class="totalrow"><span data-i18n="subtotal">Suma częściowa</span><b id="subTotal">—</b></div>
+    <div class="totalrow"><span data-i18n="shipping">Dostawa insured</span><b id="shipCost">—</b></div>
+    <div class="totalrow grand"><span data-i18n="total">Razem</span><span id="grandTotal">—</span></div>
+    <button class="cta" id="checkoutBtn" data-i18n="checkout">Złóż zamówienie →</button>
+    <button class="ghost" id="clearCart" data-i18n="clear">Wyczyść koszyk</button>
+  </footer>
+</aside>
+
+<div class="modal" id="checkoutModal"><div class="modal-card">
+  <div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><div class="kicker" data-i18n="checkoutKicker">Finalizacja</div><h2 style="font-size:28px;margin-top:6px" data-i18n="checkoutTitle">Dane zamówienia</h2></div><button class="x" data-close="checkoutModal">×</button></div>
+  <form id="checkoutForm" style="margin-top:18px">
+    <div class="formgrid">
+      <div class="field"><label data-i18n="fName">Imię i nazwisko *</label><input required id="fName" autocomplete="name" placeholder="Jan Kowalski"/></div>
+      <div class="field"><label>Email *</label><input required type="email" id="fEmail" autocomplete="email" placeholder="jan@firma.pl"/></div>
+      <div class="field"><label data-i18n="fPhone">Telefon</label><input id="fPhone" autocomplete="tel" placeholder="+48 …"/></div>
+      <div class="field"><label data-i18n="fCountry">Kraj *</label><input required id="fCountry" placeholder="Polska"/></div>
+    </div>
+    <div class="field"><label data-i18n="fAddress">Adres dostawy *</label><textarea required id="fAddress" rows="2" placeholder="Ulica, kod, miasto"></textarea></div>
+    <div class="formgrid">
+      <div class="field"><label data-i18n="fPay">Metoda płatności</label><select id="fPay"><option>BTC ₿</option><option>ETH Ξ</option><option>SOL ◎</option><option>USD $</option><option>EUR €</option><option>GBP £</option><option>JPY ¥</option><option>PLN zł</option></select></div>
+      <div class="field"><label data-i18n="fVin">VIN / projekt (opcjonalnie)</label><input id="fVin" placeholder="np. projekt GT-Restomod"/></div>
+    </div>
+    <div class="field"><label data-i18n="fNote">Uwagi</label><textarea id="fNote" rows="2"></textarea></div>
+    <div id="checkoutSummary" style="background:#0e1116;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px"></div>
+    <button class="cta red" type="submit" data-i18n="placeOrder">Potwierdź i zamów →</button>
+    <button class="ghost" type="button" data-close="checkoutModal" data-i18n="back">Wróć do koszyka</button>
+  </form>
+</div></div>
+
+<div class="modal" id="successModal"><div class="modal-card" style="text-align:center">
+  <div style="font-size:54px">🏆</div><div class="kicker" style="margin-top:8px" data-i18n="successKicker">Zamówienie przyjęte</div>
+  <h2 style="font-size:30px;margin:8px 0" id="successId">AP-2026-0001</h2>
+  <p style="color:var(--muted);line-height:1.6" data-i18n="successText">Dziękujemy! Potwierdzenie i instrukcję płatności wyślemy na Twój email. Status śledzisz w sekcji „Moje zamówienia”.</p>
+  <div id="successSummary" style="text-align:left;background:#0e1116;border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0;font-size:13px"></div>
+  <button class="cta" data-close="successModal" data-i18n="continue">Kontynuuj zakupy</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const RATES={USD:1,EUR:0.92,GBP:0.79,JPY:155,PLN:4.02,BTC:1/97400,ETH:1/3420,SOL:1/214}; // per 1 USD
+const SYM={USD:'$',EUR:'€',GBP:'£',JPY:'¥',PLN:'zł',BTC:'₿',ETH:'Ξ',SOL:'◎'};
+const PRODUCTS=[
+ {id:'E01',cat:'engine',glyph:'🏎️',name:'AKIRA V12 6.5 Carbon',sku:'ENG-V12-65',usd:189000,power:920,stock:3,specs:['920 KM','6.5L V12','Carbon block']},
+ {id:'E02',cat:'engine',glyph:'🔥',name:'Red Akira V8 Biturbo 4.4',sku:'ENG-V8-44T',usd:94500,power:720,stock:6,specs:['720 KM','Biturbo','Forged internals']},
+ {id:'E03',cat:'engine',glyph:'⚡',name:'Tiffany Hybrid V6 e-Motor',sku:'ENG-V6-HYB',usd:76500,power:680,stock:5,specs:['680 KM','Hybrid','e-AWD']},
+ {id:'E04',cat:'engine',glyph:'🐉',name:'Gold Edition I6 3.0 Twin-Turbo',sku:'ENG-I6-30',usd:58900,power:510,stock:8,specs:['510 KM','Twin-Turbo','Gold trim']},
+ {id:'E05',cat:'engine',glyph:'🏁',name:'Steel Race Flat-6 4.0',sku:'ENG-F6-40',usd:82400,power:620,stock:4,specs:['620 KM','Flat-6','Dry sump']},
+ {id:'E06',cat:'engine',glyph:'💎',name:'Prestige V10 5.2 NA',sku:'ENG-V10-52',usd:132000,power:780,stock:2,specs:['780 KM','NA V10','Titanium exhaust']},
+ {id:'C01',cat:'component',glyph:'🌀',name:'Turbo Akira GT-X Carbon',sku:'CMP-TUR-GTX',usd:12400,power:45,stock:14,specs:['max +180 KM','Ceramic bearings','Carbon housing']},
+ {id:'C02',cat:'component',glyph:'🧊',name:'Intercooler Tiffany Flow',sku:'CMP-INT-TF',usd:4800,power:18,stock:22,specs:['-32% IAT','Aluminium','Plug & play']},
+ {id:'C03',cat:'component',glyph:'🛞',name:'Felgi Carbon Monoblock 21"',sku:'CMP-WHL-21',usd:18900,power:9,stock:10,specs:['Carbon fiber','21 cali','Komplet 4 szt.']},
+ {id:'C04',cat:'component',glyph:'🔊',name:'Wydech Titanium Red Line',sku:'CMP-EXH-TI',usd:9600,power:22,stock:12,specs:['Tytan','Aktywne klapy','-18 kg']},
+ {id:'C05',cat:'component',glyph:'🪑',name:'Fotele Carbon Bucket Gold',sku:'CMP-SEAT-CG',usd:14200,power:6,stock:7,specs:['Carbon shell','Gold stitch','Para']},
+ {id:'C06',cat:'component',glyph:'🛑',name:'Hamulce Ceramic Prestige',sku:'CMP-BRK-CER',usd:16800,power:30,stock:9,specs:['Ceramiczne','420 mm','6-tłoczkowe']},
+ {id:'C07',cat:'component',glyph:'⚙️',name:'Skrzynia DCT 8-Speed Race',sku:'CMP-GBX-DCT8',usd:32900,power:55,stock:5,specs:['DCT 8-biegowa','Launch control','ECU w zestawie']},
+ {id:'C08',cat:'component',glyph:'💡',name:'Reflektory Laser Matrix',sku:'CMP-LGT-LM',usd:7400,power:8,stock:18,specs:['Laser','Matrix LED','Para']},
+ {id:'C09',cat:'component',glyph:'🌬️',name:'Pakiet Aero Carbon Fiber',sku:'CMP-AERO-CF',usd:21500,power:15,stock:6,specs:['Splitter + dyfuzor','Carbon 2x2','Wind-tunnel tested']},
+ {id:'C10',cat:'component',glyph:'🔋',name:'Akumulator Lithium Race 12V',sku:'CMP-BAT-LI',usd:2900,power:4,stock:30,specs:['Li-ion','-14 kg','BMS']},
+ {id:'C11',cat:'component',glyph:'🎛️',name:'ECU Prestige Stage 1–3',sku:'CMP-ECU-S3',usd:5600,power:25,stock:16,specs:['Stage 1–3','Remote tune','Multi-map']},
+ {id:'C12',cat:'component',glyph:'🧭',name:'Zawieszenie Adaptive Öhlins',sku:'CMP-SUS-AD',usd:19800,power:20,stock:8,specs:['Adaptive','Komplet','Track / Street']},
+];
+const I18N={
+ pl:{tagline:'Motors • Atelier • Carbon',language:'Język',currency:'Waluta',cart:'Koszyk',kicker:'Prestige Design • Steel Carbon Fiber',hero1:'Silniki i komponenty',hero2:'klasy',heroText:'Zamawiaj oryginalne silniki i komponenty premium z atelier. Płać w krypto lub walutach świata — ceny przeliczane na żywo w ETH, SOL, BTC, $, €, £ i ¥.',statProducts:'produktów',statShip:'wysyłka globalna',statLang:'języków',statCur:'walut / krypto',ratesTitle:'Kursy • Live rates',ratesNote:'Kursy orientacyjne, odświeżane przy starcie. Finalna kwota potwierdzana w zamówieniu.',all:'Wszystko',engines:'Silniki',components:'Komponenty',searchPh:'Szukaj: V12, turbo, carbon…',sortFeatured:'Polecane',sortLow:'Cena: od najniższej',sortHigh:'Cena: od najwyższej',sortPower:'Moc / osiągi',noResults:'Brak wyników dla tego wyszukiwania.',ordersTitle:'Moje zamówienia',ordersSub:'Historia zamówień zapisywana lokalnie w Twojej przeglądarce.',footerNote:'Płatności: BTC • ETH • SOL • USD • EUR • GBP • JPY • PLN',yourCart:'Twój koszyk',cartSub:'Komponenty i silniki premium',subtotal:'Suma częściowa',shipping:'Dostawa ubezpieczona',total:'Razem',checkout:'Złóż zamówienie →',clear:'Wyczyść koszyk',checkoutKicker:'Finalizacja',checkoutTitle:'Dane zamówienia',fName:'Imię i nazwisko *',fPhone:'Telefon',fCountry:'Kraj *',fAddress:'Adres dostawy *',fPay:'Metoda płatności',fVin:'VIN / projekt (opcjonalnie)',fNote:'Uwagi',placeOrder:'Potwierdź i zamów →',back:'Wróć do koszyka',successKicker:'Zamówienie przyjęte',successText:'Dziękujemy! Potwierdzenie i instrukcję płatności wyślemy na Twój email. Status śledzisz w sekcji „Moje zamówienia”.',continue:'Kontynuuj zakupy',add:'Dodaj do koszyka',added:'Dodano ✓',inStock:'Dostępny',lowStock:'Ostatnie sztuki',freeShip:'Dostawa GRATIS powyżej $50 000',emptyCart:'Koszyk jest pusty. Dodaj silnik lub komponent.',noOrders:'Brak zamówień. Złóż pierwsze zamówienie z katalogu powyżej.',status:'W realizacji',items:'szt.',addedToast:'Dodano do koszyka',removedToast:'Usunięto z koszyka',orderToast:'Zamówienie złożone! Dziękujemy.'},
+ en:{tagline:'Motors • Atelier • Carbon',language:'Language',currency:'Currency',cart:'Cart',kicker:'Prestige Design • Steel Carbon Fiber',hero1:'Engines & components',hero2:'of the',heroText:'Order genuine premium engines and components from the atelier. Pay in crypto or world currencies — prices converted live in ETH, SOL, BTC, $, €, £ and ¥.',statProducts:'products',statShip:'global shipping',statLang:'languages',statCur:'currencies / crypto',ratesTitle:'Live rates',ratesNote:'Indicative rates, refreshed on load. Final amount confirmed in the order.',all:'All',engines:'Engines',components:'Components',searchPh:'Search: V12, turbo, carbon…',sortFeatured:'Featured',sortLow:'Price: low to high',sortHigh:'Price: high to low',sortPower:'Power / performance',noResults:'No results for this search.',ordersTitle:'My orders',ordersSub:'Order history is stored locally in your browser.',footerNote:'Payments: BTC • ETH • SOL • USD • EUR • GBP • JPY • PLN',yourCart:'Your cart',cartSub:'Premium engines & components',subtotal:'Subtotal',shipping:'Insured shipping',total:'Total',checkout:'Place order →',clear:'Clear cart',checkoutKicker:'Checkout',checkoutTitle:'Order details',fName:'Full name *',fPhone:'Phone',fCountry:'Country *',fAddress:'Delivery address *',fPay:'Payment method',fVin:'VIN / project (optional)',fNote:'Notes',placeOrder:'Confirm & order →',back:'Back to cart',successKicker:'Order received',successText:'Thank you! We will email your confirmation and payment instructions. Track status in “My orders”.',continue:'Continue shopping',add:'Add to cart',added:'Added ✓',inStock:'In stock',lowStock:'Low stock',freeShip:'FREE shipping over $50,000',emptyCart:'Your cart is empty. Add an engine or component.',noOrders:'No orders yet. Place your first order from the catalogue above.',status:'Processing',items:'pcs',addedToast:'Added to cart',removedToast:'Removed from cart',orderToast:'Order placed! Thank you.'},
+ de:{tagline:'Motors • Atelier • Carbon',language:'Sprache',currency:'Währung',cart:'Warenkorb',kicker:'Prestige Design • Steel Carbon Fiber',hero1:'Motoren & Komponenten',hero2:'der Klasse',heroText:'Originale Premium-Motoren und Komponenten aus dem Atelier. Zahlen in Krypto oder Weltwährungen — Preise live in ETH, SOL, BTC, $, €, £ und ¥.',statProducts:'Produkte',statShip:'weltweiter Versand',statLang:'Sprachen',statCur:'Währungen / Krypto',ratesTitle:'Live-Kurse',ratesNote:'Richtwerte, beim Start aktualisiert. Endbetrag wird in der Bestellung bestätigt.',all:'Alle',engines:'Motoren',components:'Komponenten',searchPh:'Suche: V12, Turbo, Carbon…',sortFeatured:'Empfohlen',sortLow:'Preis: aufsteigend',sortHigh:'Preis: absteigend',sortPower:'Leistung',noResults:'Keine Ergebnisse für diese Suche.',ordersTitle:'Meine Bestellungen',ordersSub:'Bestellverlauf wird lokal im Browser gespeichert.',footerNote:'Zahlung: BTC • ETH • SOL • USD • EUR • GBP • JPY • PLN',yourCart:'Warenkorb',cartSub:'Premium-Motoren & Komponenten',subtotal:'Zwischensumme',shipping:'Versicherter Versand',total:'Gesamt',checkout:'Bestellen →',clear:'Warenkorb leeren',checkoutKicker:'Kasse',checkoutTitle:'Bestelldaten',fName:'Name *',fPhone:'Telefon',fCountry:'Land *',fAddress:'Lieferadresse *',fPay:'Zahlungsart',fVin:'VIN / Projekt (optional)',fNote:'Notizen',placeOrder:'Bestätigen & bestellen →',back:'Zurück zum Warenkorb',successKicker:'Bestellung eingegangen',successText:'Vielen Dank! Bestätigung und Zahlungsanweisung erhalten Sie per E-Mail.',continue:'Weiter einkaufen',add:'In den Warenkorb',added:'Hinzugefügt ✓',inStock:'Verfügbar',lowStock:'Wenig Bestand',freeShip:'GRATIS Versand ab $50.000',emptyCart:'Warenkorb leer. Motor oder Komponente hinzufügen.',noOrders:'Noch keine Bestellungen.',status:'In Bearbeitung',items:'Stk.',addedToast:'Zum Warenkorb hinzugefügt',removedToast:'Entfernt',orderToast:'Bestellung aufgegeben! Danke.'},
+ fr:{tagline:'Motors • Atelier • Carbon',language:'Langue',currency:'Devise',cart:'Panier',kicker:'Prestige Design • Steel Carbon Fiber',hero1:'Moteurs & composants',hero2:'classe',heroText:'Commandez moteurs et composants premium d\u2019origine. Payez en crypto ou devises — prix convertis en direct en ETH, SOL, BTC, $, €, £ et ¥.',statProducts:'produits',statShip:'livraison mondiale',statLang:'langues',statCur:'devises / crypto',ratesTitle:'Taux en direct',ratesNote:'Taux indicatifs, actualisés au chargement.',all:'Tout',engines:'Moteurs',components:'Composants',searchPh:'Rechercher : V12, turbo, carbone…',sortFeatured:'En vedette',sortLow:'Prix croissant',sortHigh:'Prix décroissant',sortPower:'Puissance',noResults:'Aucun résultat.',ordersTitle:'Mes commandes',ordersSub:'Historique enregistré localement dans votre navigateur.',footerNote:'Paiements : BTC • ETH • SOL • USD • EUR • GBP • JPY • PLN',yourCart:'Votre panier',cartSub:'Moteurs & composants premium',subtotal:'Sous-total',shipping:'Livraison assurée',total:'Total',checkout:'Commander →',clear:'Vider le panier',checkoutKicker:'Finalisation',checkoutTitle:'Détails de commande',fName:'Nom complet *',fPhone:'Téléphone',fCountry:'Pays *',fAddress:'Adresse de livraison *',fPay:'Moyen de paiement',fVin:'VIN / projet (optionnel)',fNote:'Notes',placeOrder:'Confirmer →',back:'Retour au panier',successKicker:'Commande reçue',successText:'Merci ! Confirmation et instructions de paiement par e-mail.',continue:'Continuer mes achats',add:'Ajouter au panier',added:'Ajouté ✓',inStock:'En stock',lowStock:'Stock faible',freeShip:'Livraison OFFERTE dès $50 000',emptyCart:'Panier vide.',noOrders:'Aucune commande pour le moment.',status:'En cours',items:'pces',addedToast:'Ajouté au panier',removedToast:'Retiré du panier',orderToast:'Commande passée ! Merci.'},
+ es:{tagline:'Motors • Atelier • Carbon',language:'Idioma',currency:'Moneda',cart:'Carrito',kicker:'Prestige Design • Steel Carbon Fiber',hero1:'Motores y componentes',hero2:'clase',heroText:'Pide motores y componentes premium originales. Paga en cripto o divisas — precios en vivo en ETH, SOL, BTC, $, €, £ y ¥.',statProducts:'productos',statShip:'envío global',statLang:'idiomas',statCur:'monedas / cripto',ratesTitle:'Tipos en vivo',ratesNote:'Tipos orientativos, actualizados al cargar.',all:'Todo',engines:'Motores',components:'Componentes',searchPh:'Buscar: V12, turbo, carbono…',sortFeatured:'Destacados',sortLow:'Precio: menor a mayor',sortHigh:'Precio: mayor a menor',sortPower:'Potencia',noResults:'Sin resultados.',ordersTitle:'Mis pedidos',ordersSub:'Historial guardado localmente en tu navegador.',footerNote:'Pagos: BTC • ETH • SOL • USD • EUR • GBP • JPY • PLN',yourCart:'Tu carrito',cartSub:'Motores y componentes premium',subtotal:'Subtotal',shipping:'Envío asegurado',total:'Total',checkout:'Hacer pedido →',clear:'Vaciar carrito',checkoutKicker:'Finalizar',checkoutTitle:'Datos del pedido',fName:'Nombre completo *',fPhone:'Teléfono',fCountry:'País *',fAddress:'Dirección de entrega *',fPay:'Método de pago',fVin:'VIN / proyecto (opcional)',fNote:'Notas',placeOrder:'Confirmar y pedir →',back:'Volver al carrito',successKicker:'Pedido recibido',successText:'¡Gracias! Te enviaremos confirmación e instrucciones de pago por email.',continue:'Seguir comprando',add:'Añadir al carrito',added:'Añadido ✓',inStock:'En stock',lowStock:'Poco stock',freeShip:'Envío GRATIS desde $50.000',emptyCart:'Carrito vacío.',noOrders:'Aún no hay pedidos.',status:'En proceso',items:'uds.',addedToast:'Añadido al carrito',removedToast:'Eliminado',orderToast:'¡Pedido realizado! Gracias.'},
+ ja:{tagline:'Motors • Atelier • Carbon',language:'言語',currency:'通貨',cart:'カート',kicker:'Prestige Design • Steel Carbon Fiber',hero1:'エンジン＆コンポーネント',hero2:'クラス',heroText:'アトリエの純正プレミアムエンジンとコンポーネントをご注文ください。暗号資産または各国通貨でお支払い — ETH、SOL、BTC、$、€、£、¥でライブ換算。',statProducts:'製品',statShip:'世界配送',statLang:'言語',statCur:'通貨 / 暗号資産',ratesTitle:'ライブレート',ratesNote:'参考レート。最終金額は注文で確定します。',all:'すべて',engines:'エンジン',components:'コンポーネント',searchPh:'検索: V12、ターボ、カーボン…',sortFeatured:'おすすめ',sortLow:'価格: 安い順',sortHigh:'価格: 高い順',sortPower:'出力',noResults:'結果がありません。',ordersTitle:'注文履歴',ordersSub:'履歴はブラウザにローカル保存されます。',footerNote:'支払い: BTC • ETH • SOL • USD • EUR • GBP • JPY • PLN',yourCart:'カート',cartSub:'プレミアムエンジン＆コンポーネント',subtotal:'小計',shipping:'保険付き配送',total:'合計',checkout:'注文する →',clear:'カートを空にする',checkoutKicker:'チェックアウト',checkoutTitle:'注文情報',fName:'氏名 *',fPhone:'電話',fCountry:'国 *',fAddress:'配送先住所 *',fPay:'支払い方法',fVin:'VIN / プロジェクト（任意）',fNote:'備考',placeOrder:'確認して注文 →',back:'カートに戻る',successKicker:'注文を受け付けました',successText:'ありがとうございます！確認と支払い案内をメールでお送りします。',continue:'買い物を続ける',add:'カートに追加',added:'追加済み ✓',inStock:'在庫あり',lowStock:'残りわずか',freeShip:'$50,000以上で送料無料',emptyCart:'カートは空です。',noOrders:'まだ注文がありません。',status:'処理中',items:'個',addedToast:'カートに追加しました',removedToast:'削除しました',orderToast:'注文が完了しました！'},
+ zh:{tagline:'Motors • Atelier • Carbon',language:'语言',currency:'货币',cart:'购物车',kicker:'Prestige Design • Steel Carbon Fiber',hero1:'发动机与组件',hero2:'级',heroText:'订购工坊原装高端发动机与组件。支持加密货币或各国货币付款 — 以 ETH、SOL、BTC、$、€、£、¥ 实时换算。',statProducts:'产品',statShip:'全球配送',statLang:'语言',statCur:'货币 / 加密',ratesTitle:'实时汇率',ratesNote:'参考汇率，最终金额以订单确认为准。',all:'全部',engines:'发动机',components:'组件',searchPh:'搜索: V12、涡轮、碳纤维…',sortFeatured:'推荐',sortLow:'价格从低到高',sortHigh:'价格从高到低',sortPower:'动力',noResults:'无搜索结果。',ordersTitle:'我的订单',ordersSub:'订单历史保存在本地浏览器中。',footerNote:'付款: BTC • ETH • SOL • USD • EUR • GBP • JPY • PLN',yourCart:'购物车',cartSub:'高端发动机与组件',subtotal:'小计',shipping:' insured 配送',total:'总计',checkout:'下单 →',clear:'清空购物车',checkoutKicker:'结账',checkoutTitle:'订单信息',fName:'姓名 *',fPhone:'电话',fCountry:'国家 *',fAddress:'收货地址 *',fPay:'付款方式',fVin:'VIN / 项目（可选）',fNote:'备注',placeOrder:'确认下单 →',back:'返回购物车',successKicker:'订单已接收',successText:'谢谢！确认与付款说明将发送至您的邮箱。',continue:'继续购物',add:'加入购物车',added:'已添加 ✓',inStock:'有货',lowStock:'库存紧张',freeShip:'满 $50,000 免运费',emptyCart:'购物车为空。',noOrders:'暂无订单。',status:'处理中',items:'件',addedToast:'已加入购物车',removedToast:'已移除',orderToast:'下单成功！谢谢。'},
+ ar:{tagline:'Motors • Atelier • Carbon',language:'اللغة',currency:'العملة',cart:'السلة',kicker:'Prestige Design • Steel Carbon Fiber',hero1:'محركات ومكونات',hero2:'فئة',heroText:'اطلب محركات ومكونات أصلية فاخرة من الورشة. ادفع بالعملات المشفرة أو العالمية — أسعار مباشرة بـ ETH وSOL وBTC و$ و€ و£ و¥.',statProducts:'منتج',statShip:'شحن عالمي',statLang:'لغات',statCur:'عملات / مشفرة',ratesTitle:'الأسعار المباشرة',ratesNote:'أسعار استرشادية، يتم تأكيد المبلغ النهائي في الطلب.',all:'الكل',engines:'المحركات',components:'المكونات',searchPh:'ابحث: V12، توربو، كربون…',sortFeatured:'مميز',sortLow:'السعر: من الأقل',sortHigh:'السعر: من الأعلى',sortPower:'القوة',noResults:'لا توجد نتائج.',ordersTitle:'طلباتي',ordersSub:'سجل الطلبات محفوظ محلياً في متصفحك.',footerNote:'الدفع: BTC • ETH • SOL • USD • EUR • GBP • JPY • PLN',yourCart:'سلة التسوق',cartSub:'محركات ومكونات فاخرة',subtotal:'المجموع الفرعي',shipping:'شحن مؤمّن',total:'الإجمالي',checkout:'إتمام الطلب →',clear:'إفراغ السلة',checkoutKicker:'إنهاء الشراء',checkoutTitle:'بيانات الطلب',fName:'الاسم الكامل *',fPhone:'الهاتف',fCountry:'الدولة *',fAddress:'عنوان التوصيل *',fPay:'طريقة الدفع',fVin:'VIN / المشروع (اختياري)',fNote:'ملاحظات',placeOrder:'تأكيد وطلب →',back:'عودة إلى السلة',successKicker:'تم استلام الطلب',successText:'شكراً لك! سنرسل التأكيد وتعليمات الدفع عبر البريد الإلكتروني.',continue:'متابعة التسوق',add:'أضف إلى السلة',added:'تمت الإضافة ✓',inStock:'متوفر',lowStock:'كمية محدودة',freeShip:'شحن مجاني فوق $50,000',emptyCart:'السلة فارغة.',noOrders:'لا طلبات بعد.',status:'قيد المعالجة',items:'قطعة',addedToast:'تمت الإضافة إلى السلة',removedToast:'تمت الإزالة',orderToast:'تم تقديم الطلب! شكراً.'}
+};
+let lang=localStorage.getItem('ap_lang')||'pl', cur=localStorage.getItem('ap_cur')||'USD';
+let cart=JSON.parse(localStorage.getItem('ap_cart')||'{}'), orders=JSON.parse(localStorage.getItem('ap_orders')||'[]');
+let cat='all', query='', sort='featured';
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const t=()=>I18N[lang]||I18N.en;
+function money(usd){const v=usd*RATES[cur]; if(cur==='BTC'||cur==='ETH'||cur==='SOL')return SYM[cur]+' '+v.toFixed(v<0.01?6:4); if(cur==='JPY')return SYM[cur]+Math.round(v).toLocaleString(); return SYM[cur]+' '+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+function save(){localStorage.setItem('ap_cart',JSON.stringify(cart));localStorage.setItem('ap_orders',JSON.stringify(orders));localStorage.setItem('ap_lang',lang);localStorage.setItem('ap_cur',cur);}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}
+function renderRates(){$('#rates').innerHTML=['BTC','ETH','SOL','EUR','GBP','JPY'].map(c=>`<div class="rate"><span>${SYM[c]} ${c}</span><b>${money(c==='BTC'||c==='ETH'||c==='SOL'?1/RATES[c]:1).replace(/^[^\d]+/,'')? (c==='BTC'?'$97,400':c==='ETH'?'$3,420':c==='SOL'?'$214':c==='EUR'?'0.92 / $1':c==='GBP'?'0.79 / $1':'¥155 / $1'):''}</b></div>`).join('');}
+function applyI18n(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$$('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t()[k])el.textContent=t()[k];});$$('[data-i18n-ph]').forEach(el=>{el.placeholder=t()[el.dataset.i18nPh]||el.placeholder;});$('#langSel').value=lang;$('#curSel').value=cur;}
+function filtered(){let list=PRODUCTS.filter(p=>(cat==='all'||p.cat===cat)&&(p.name+' '+p.sku+' '+p.specs.join(' ')).toLowerCase().includes(query.toLowerCase()));if(sort==='low')list.sort((a,b)=>a.usd-b.usd);if(sort==='high')list.sort((a,b)=>b.usd-a.usd);if(sort==='power')list.sort((a,b)=>b.power-a.power);return list;}
+function renderGrid(){const list=filtered();$('#noResults').style.display=list.length?'none':'block';$('#grid').innerHTML=list.map(p=>`<article class="card"><div class="visual"><span class="badge ${p.cat==='engine'?'red':'tiff'}">${p.cat==='engine'?t().engines:t().components}</span><span class="stock ${p.stock<=3?'low':''}">${p.stock<=3?t().lowStock:t().inStock} • ${p.stock}</span><div class="glyph">${p.glyph}</div></div><div class="body"><div class="sku">${p.sku} • ${p.cat==='engine'?p.power+' KM':'+'+p.power+' KM'}</div><h3>${p.name}</h3><div class="specs">${p.specs.map(s=>`<span class="spec">${s}</span>`).join('')}</div><div class="price"><div class="price-main"><span>${money(p.usd)}</span></div><div class="price-sub">${cur==='USD'?'Cena katalogowa USD':'≈ $'+p.usd.toLocaleString()+' USD'}</div></div><div class="actions"><div class="qty"><button data-dec="${p.id}">−</button><input id="q-${p.id}" value="1" inputmode="numeric"/><button data-inc="${p.id}">+</button></div><button class="add" data-add="${p.id}">🛒 ${t().add}</button></div></div></article>`).join('');
+ $$('#grid [data-inc]').forEach(b=>b.onclick=()=>{const i=$('#q-'+b.dataset.inc);i.value=Math.min(99,+i.value+1);});
+ $$('#grid [data-dec]').forEach(b=>b.onclick=()=>{const i=$('#q-'+b.dataset.dec);i.value=Math.max(1,+i.value-1);});
+ $$('#grid [data-add]').forEach(b=>b.onclick=()=>{const p=PRODUCTS.find(x=>x.id===b.dataset.add);const q=Math.max(1,parseInt($('#q-'+p.id).value)||1);cart[p.id]=Math.min(p.stock,(cart[p.id]||0)+q);save();renderCart();b.classList.add('added');b.textContent='✓ '+t().added;toast('✓ '+t().addedToast+': '+p.name);setTimeout(()=>{b.classList.remove('added');b.innerHTML='🛒 '+t().add;},1400);});}
+function totals(){let sub=0,count=0;Object.entries(cart).forEach(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);if(p){sub+=p.usd*q;count+=q;}});const ship=sub===0?0:(sub>=50000?0:490);return{sub,ship,grand:sub+ship,count};}
+function renderCart(){const {sub,ship,grand,count}=totals();$('#cartCount').textContent=count;$('#subTotal').textContent=money(sub);$('#shipCost').textContent=sub>=50000?t().freeShip:money(ship);$('#grandTotal').textContent=money(grand);
+ const items=Object.entries(cart);$('#cartItems').innerHTML=items.length?items.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);return `<div class="cartitem"><div class="thumb">${p.glyph}</div><div><b>${p.name}</b><small>${p.sku} • ${money(p.usd)} × ${q}</small><div class="qty" style="margin-top:6px"><button data-cdec="${id}">−</button><input value="${q}" readonly/><button data-cinc="${id}">+</button></div></div><div style="text-align:right"><b>${money(p.usd*q)}</b><br/><button class="remove" data-remove="${id}" title="×">🗑</button></div></div>`;}).join(''):`<div class="empty">${t().emptyCart}</div>`;
+ $$('#cartItems [data-cinc]').forEach(b=>b.onclick=()=>{const p=PRODUCTS.find(x=>x.id===b.dataset.cinc);cart[p.id]=Math.min(p.stock,(cart[p.id]||0)+1);save();renderCart();renderGrid();});
+ $$('#cartItems [data-cdec]').forEach(b=>b.onclick=()=>{const id=b.dataset.cdec;cart[id]--;if(cart[id]<=0)delete cart[id];save();renderCart();});
+ $$('#cartItems [data-remove]').forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];save();renderCart();toast(t().removedToast);});
+ $('#checkoutSummary') && ($('#checkoutSummary').innerHTML=`<b>${t().total}:</b> ${money(grand)} &nbsp;•&nbsp; ${count} ${t().items}<br/><span style="color:var(--muted)">${items.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);return p.name+' ×'+q;}).join(', ')}</span>`);}
+function renderOrders(){$('#orders').innerHTML=orders.length?orders.slice().reverse().map(o=>`<div class="ordercard"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><b style="color:var(--gold2)">${o.id}</b><span style="background:rgba(10,186,181,.12);border:1px solid rgba(10,186,181,.4);color:var(--tiffany2);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800">${t().status}</span></div><div style="color:var(--muted);font-size:12px;margin-top:6px">${o.date} • ${o.name} • ${o.pay}</div><div style="margin-top:8px;font-size:13px">${o.items.map(i=>`${i.name} ×${i.qty}`).join(', ')}</div><div style="margin-top:8px;font-weight:900">${o.totalText}</div></div>`).join(''):`<div class="empty">${t().noOrders}</div>`;}
+function openDrawer(){ $('#drawer').classList.add('open');$('#overlay').classList.add('open');}
+function closeDrawer(){ $('#drawer').classList.remove('open');$('#overlay').classList.remove('open');}
+function openModal(id){$('#'+id).classList.add('open');} function closeModal(id){$('#'+id).classList.remove('open');}
+$('#openCart').onclick=openDrawer;$('#closeCart').onclick=closeDrawer;$('#overlay').onclick=closeDrawer;
+$('#clearCart').onclick=()=>{cart={};save();renderCart();};
+$('#checkoutBtn').onclick=()=>{if(!Object.keys(cart).length){toast(t().emptyCart);return;}closeDrawer();renderCart();openModal('checkoutModal');};
+$$('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');cat=b.dataset.cat;renderGrid();});
+$('#search').oninput=e=>{query=e.target.value;renderGrid();};$('#sortSel').onchange=e=>{sort=e.target.value;renderGrid();};
+$('#langSel').onchange=e=>{lang=e.target.value;save();applyI18n();renderRates();renderGrid();renderCart();renderOrders();};
+$('#curSel').onchange=e=>{cur=e.target.value;save();renderGrid();renderCart();renderOrders();};
+$('#checkoutForm').onsubmit=e=>{e.preventDefault();const {grand,count}=totals();const id='AP-'+new Date().getFullYear()+'-'+String(orders.length+1).padStart(4,'0');
+ const order={id,date:new Date().toLocaleString(),name:$('#fName').value,email:$('#fEmail').value,pay:$('#fPay').value,items:Object.entries(cart).map(([pid,q])=>{const p=PRODUCTS.find(x=>x.id===pid);return{name:p.name,qty:q,usd:p.usd};}),totalUsd:grand,totalText:money(grand)};
+ orders.push(order);cart={};save();renderCart();renderOrders();closeModal('checkoutModal');$('#successId').textContent=id;$('#successSummary').innerHTML=`<b>${id}</b> • ${order.date}<br/>${order.items.map(i=>i.name+' ×'+i.qty).join('<br/>')}<br/><br/><b>${t().total}: ${order.totalText}</b> • ${order.pay}`;openModal('successModal');toast('🏆 '+t().orderToast);e.target.reset();};
+async function refreshCrypto(){try{const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd,eur,gbp,jpy,pln',{signal:AbortSignal.timeout(5000)});if(r.ok){const d=await r.json();if(d.bitcoin?.usd){RATES.BTC=1/d.bitcoin.usd;RATES.ETH=1/d.ethereum.usd;RATES.SOL=1/d.solana.usd;RATES.EUR=d.bitcoin.eur/d.bitcoin.usd;RATES.GBP=d.bitcoin.gbp/d.bitcoin.usd;RATES.JPY=d.bitcoin.jpy/d.bitcoin.usd;RATES.PLN=d.bitcoin.pln/d.bitcoin.usd;}}}catch(e){}renderRates();renderGrid();renderCart();}
+applyI18n();renderRates();renderGrid();renderCart();renderOrders();refreshCrypto();
+</script>
+</body></html>
